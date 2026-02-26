@@ -1,4 +1,4 @@
-import { ExternalLink, MessageSquareQuote } from "lucide-react";
+import { ExternalLink, MessageCircle, MessageSquareQuote } from "lucide-react";
 import { motion } from "motion/react";
 import { revealUp, staggerSoft } from "../animation";
 import { facebookPage } from "../data/facebook";
@@ -7,6 +7,21 @@ const highlights = [
   "Votre partenaire sante et beaute naturelle",
   "Complements naturels et cosmetiques premium",
   "Kezya Beauty disponible en commande rapide",
+];
+
+const trustSignals = [
+  {
+    title: "Avis publics",
+    description: "Retrouvez les retours clients directement sur notre page Facebook.",
+  },
+  {
+    title: "Infos avant validation",
+    description: "Delais, zones de livraison et modalites de commande confirmes en conversation.",
+  },
+  {
+    title: "Suivi actif",
+    description: "Page mise a jour regulierement: produits, disponibilites et actualites.",
+  },
 ];
 
 export function Testimonials() {
@@ -18,7 +33,7 @@ export function Testimonials() {
       <div className="absolute top-1/2 left-0 w-72 h-72 bg-[#10B981]/10 rounded-full blur-3xl" />
       <div className="absolute top-1/4 right-0 w-72 h-72 bg-[#D4AF37]/10 rounded-full blur-3xl" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-none sm:max-w-7xl mx-0 sm:mx-auto px-0 sm:px-6 lg:px-8">
         <motion.div
           variants={revealUp}
           initial="hidden"
@@ -92,11 +107,33 @@ export function Testimonials() {
         </motion.div>
 
         <motion.div
+          variants={staggerSoft}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid md:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-12"
+        >
+          {trustSignals.map((item) => (
+            <motion.article
+              key={item.title}
+              variants={revealUp}
+              whileHover={{ y: -4 }}
+              className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-5 sm:p-6"
+            >
+              <h3 className="text-[#0A0A0A] mb-2">{item.title}</h3>
+              <p className="text-sm sm:text-base text-[#0A0A0A]/70 leading-relaxed">
+                {item.description}
+              </p>
+            </motion.article>
+          ))}
+        </motion.div>
+
+        <motion.div
           variants={revealUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.6 }}
-          className="text-center"
+          className="text-center flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <motion.a
             whileHover={{ y: -2, scale: 1.01 }}
@@ -109,9 +146,19 @@ export function Testimonials() {
             <span>Voir tous les avis clients</span>
             <ExternalLink className="w-5 h-5" />
           </motion.a>
+          <motion.a
+            whileHover={{ y: -2, scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            href={facebookPage.messengerUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 border-2 border-[#0A0A0A]/20 text-[#0A0A0A] px-8 py-4 rounded-full hover:border-[#10B981] hover:text-[#10B981] transition-colors"
+          >
+            <span>Commander maintenant</span>
+            <MessageCircle className="w-5 h-5" />
+          </motion.a>
         </motion.div>
       </div>
     </section>
   );
 }
-

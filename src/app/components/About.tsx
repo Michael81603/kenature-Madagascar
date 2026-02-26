@@ -9,7 +9,7 @@ export function About() {
       <div className="absolute top-0 left-0 w-64 h-64 bg-[#10B981]/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-none sm:max-w-7xl mx-0 sm:mx-auto px-0 sm:px-6 lg:px-8">
         <motion.div
           variants={revealUp}
           initial="hidden"
@@ -128,4 +128,3 @@ export function About() {
     </section>
   );
 }
-

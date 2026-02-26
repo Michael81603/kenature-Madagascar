@@ -8,7 +8,7 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0A0A0A]/95 backdrop-blur-sm border-b border-[#D4AF37]/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-none sm:max-w-7xl mx-0 sm:mx-auto px-0 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -23,7 +23,7 @@ export function Header() {
               <span className="text-[#0A0A0A] font-bold text-xl">K</span>
             </motion.div>
             <div className="min-w-0">
-              <h1 className="text-[#FFF8E7] tracking-wide truncate">KENATURE</h1>
+              <p className="text-[#FFF8E7] tracking-wide truncate">KENATURE</p>
               <p className="text-[#D4AF37] text-xs tracking-widest truncate">
                 MADAGASCAR
               </p>
@@ -61,10 +61,13 @@ export function Header() {
           </motion.a>
 
           <motion.button
+            type="button"
             whileTap={{ scale: 0.94 }}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden text-[#FFF8E7] hover:text-[#D4AF37]"
-            aria-label="Ouvrir le menu"
+            aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu-nav"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </motion.button>
@@ -81,6 +84,7 @@ export function Header() {
               className="md:hidden border-t border-[#D4AF37]/20 overflow-hidden"
             >
               <motion.nav
+                id="mobile-menu-nav"
                 initial={{ y: -8 }}
                 animate={{ y: 0 }}
                 exit={{ y: -8 }}
@@ -139,4 +143,3 @@ export function Header() {
     </header>
   );
 }
-

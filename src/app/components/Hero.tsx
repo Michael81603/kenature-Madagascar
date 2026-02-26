@@ -1,9 +1,13 @@
 import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { staggerSoft } from "../animation";
 import { facebookPage } from "../data/facebook";
 
+const heroImageBaseUrl =
+  "https://images.unsplash.com/photo-1570742544137-3a469196c32b?auto=format&fit=crop&crop=entropy&cs=tinysrgb";
+
 export function Hero() {
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const bgScale = useTransform(scrollYProgress, [0, 0.45], [1, 1.08]);
 
@@ -14,9 +18,19 @@ export function Hero() {
     >
       <div className="absolute inset-0 z-0">
         <motion.img
-          style={{ scale: bgScale }}
-          src="https://images.unsplash.com/photo-1570742544137-3a469196c32b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYW9iYWIlMjB0cmVlJTIwTWFkYWdhc2NhciUyMGxhbmRzY2FwZXxlbnwxfHx8fDE3NzEzMjkyODJ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+          style={{ scale: prefersReducedMotion ? 1 : bgScale }}
+          src={`${heroImageBaseUrl}&w=1280&q=70`}
+          srcSet={[
+            `${heroImageBaseUrl}&w=640&q=60 640w`,
+            `${heroImageBaseUrl}&w=960&q=65 960w`,
+            `${heroImageBaseUrl}&w=1280&q=70 1280w`,
+            `${heroImageBaseUrl}&w=1600&q=72 1600w`,
+          ].join(", ")}
+          sizes="100vw"
           alt="Paysage de Madagascar"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/80 via-[#0A0A0A]/70 to-[#0A0A0A]/90" />
@@ -27,7 +41,7 @@ export function Hero() {
         variants={staggerSoft}
         initial="hidden"
         animate="show"
-        className="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-32 sm:pb-24 text-center"
+        className="relative z-10 max-w-none sm:max-w-7xl mx-0 sm:mx-auto px-0 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-32 sm:pb-24 text-center"
       >
         <motion.div
           variants={{
@@ -151,4 +165,3 @@ export function Hero() {
     </section>
   );
 }
-

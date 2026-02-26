@@ -6,7 +6,7 @@ export function Footer() {
 
   return (
     <footer className="relative bg-[#0A0A0A] border-t border-[#D4AF37]/20 py-10 sm:py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-none sm:max-w-7xl mx-0 sm:mx-auto px-0 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8 mb-10 sm:mb-12">
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
@@ -14,7 +14,7 @@ export function Footer() {
                 <span className="text-[#0A0A0A] font-bold text-xl">K</span>
               </div>
               <div>
-                <h1 className="text-[#FFF8E7] tracking-wide">KENATURE</h1>
+                <p className="text-[#FFF8E7] tracking-wide">KENATURE</p>
                 <p className="text-[#D4AF37] text-xs tracking-widest">MADAGASCAR</p>
               </div>
             </div>
